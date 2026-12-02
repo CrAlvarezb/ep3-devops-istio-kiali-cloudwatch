@@ -1,0 +1,38 @@
+$ kubectl get nodes
+NAME                             STATUS   ROLES    AGE   VERSION
+ip-192-168-12-163.ec2.internal   Ready    <none>   16m   v1.35.9-eks-9adbfea
+ip-192-168-46-60.ec2.internal    Ready    <none>   16m   v1.35.9-eks-9adbfea
+
+$ kubectl get pods -A -o wide --field-selector=status.phase=Running | awk '{print $1, $2, $3, $4, $8}' | column -t
+NAMESPACE          NAME                                                             READY  STATUS   NODE
+amazon-cloudwatch  amazon-cloudwatch-observability-controller-manager-6b888c42wcs7  1/1    Running  ip-192-168-46-60.ec2.internal
+amazon-cloudwatch  cloudwatch-agent-pgdfg                                           1/1    Running  ip-192-168-12-163.ec2.internal
+amazon-cloudwatch  cloudwatch-agent-zjrf4                                           1/1    Running  ip-192-168-46-60.ec2.internal
+amazon-cloudwatch  fluent-bit-2fjjd                                                 1/1    Running  ip-192-168-46-60.ec2.internal
+amazon-cloudwatch  fluent-bit-kd4t4                                                 1/1    Running  ip-192-168-12-163.ec2.internal
+bookinfo           details-v1-764c46cfdb-5f4v8                                      2/2    Running  ip-192-168-46-60.ec2.internal
+bookinfo           productpage-v1-85664dccbc-vbqf6                                  2/2    Running  ip-192-168-12-163.ec2.internal
+bookinfo           ratings-v1-779fdc7f86-szqfn                                      2/2    Running  ip-192-168-46-60.ec2.internal
+bookinfo           reviews-v1-85964f9f98-gsrxh                                      2/2    Running  ip-192-168-46-60.ec2.internal
+bookinfo           reviews-v2-6f7fbdc6fd-wkvzd                                      2/2    Running  ip-192-168-12-163.ec2.internal
+bookinfo           reviews-v3-689b477554-z6xrv                                      2/2    Running  ip-192-168-46-60.ec2.internal
+istio-system       istio-egressgateway-7997799dd7-v7vvs                             1/1    Running  ip-192-168-46-60.ec2.internal
+istio-system       istio-ingressgateway-6f86cd75c-kx7bl                             1/1    Running  ip-192-168-46-60.ec2.internal
+istio-system       istiod-cc7cf69df-xz696                                           1/1    Running  ip-192-168-46-60.ec2.internal
+istio-system       kiali-56f597cd6b-gntc8                                           1/1    Running  ip-192-168-46-60.ec2.internal
+istio-system       prometheus-65c465688f-dm4ll                                      2/2    Running  ip-192-168-12-163.ec2.internal
+kube-system        aws-node-f4q7c                                                   2/2    Running  ip-192-168-46-60.ec2.internal
+kube-system        aws-node-j2sc6                                                   2/2    Running  ip-192-168-12-163.ec2.internal
+kube-system        coredns-577755d76c-crkrr                                         1/1    Running  ip-192-168-12-163.ec2.internal
+kube-system        coredns-577755d76c-s2qsq                                         1/1    Running  ip-192-168-12-163.ec2.internal
+kube-system        kube-proxy-lpz64                                                 1/1    Running  ip-192-168-46-60.ec2.internal
+kube-system        kube-proxy-zbs9r                                                 1/1    Running  ip-192-168-12-163.ec2.internal
+kube-system        metrics-server-5b4755cf4c-9flm7                                  1/1    Running  ip-192-168-12-163.ec2.internal
+kube-system        metrics-server-5b4755cf4c-jnx8x                                  1/1    Running  ip-192-168-46-60.ec2.internal
+trafico            traffic-generator-744db5789-slqcb                                2/2    Running  ip-192-168-46-60.ec2.internal
+
+$ kubectl get svc -A --field-selector spec.type=LoadBalancer
+NAMESPACE      NAME                   TYPE           CLUSTER-IP      EXTERNAL-IP                                                               PORT(S)                                                                      AGE
+istio-system   istio-ingressgateway   LoadBalancer   10.100.234.69   ae788e946b95f4feeb898035c555ea33-588738131.us-east-1.elb.amazonaws.com    15021:31443/TCP,80:30327/TCP,443:31384/TCP,31400:30111/TCP,15443:31862/TCP   14m
+istio-system   kiali-lb               LoadBalancer   10.100.73.58    aae9339c0adb8446aac75b150bfe0abb-1016533150.us-east-1.elb.amazonaws.com   80:32548/TCP                                                                 12m
+

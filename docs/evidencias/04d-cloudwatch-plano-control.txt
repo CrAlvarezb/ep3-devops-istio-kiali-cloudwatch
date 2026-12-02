@@ -1,0 +1,31 @@
+$ aws logs describe-log-streams --log-group-name /aws/eks/ep3-istio/cluster --order-by LastEventTime --descending --max-items 6 --query 'logStreams[].logStreamName' --output table
+-----------------------------------------------------------
+|                   DescribeLogStreams                    |
++---------------------------------------------------------+
+|  authenticator-31477a563aeb8922b6f0dc6bf4515fff         |
+|  kube-apiserver-audit-31477a563aeb8922b6f0dc6bf4515fff  |
+|  kube-apiserver-31477a563aeb8922b6f0dc6bf4515fff        |
+|  kube-apiserver-audit-7bb478ca64ae95617560b9dd4fea4ff2  |
+|  authenticator-7bb478ca64ae95617560b9dd4fea4ff2         |
+|  kube-apiserver-7bb478ca64ae95617560b9dd4fea4ff2        |
++---------------------------------------------------------+
+
+$ bash scripts/evidencias/logs_insights.sh /aws/eks/ep3-istio/cluster 30 'filter @logStream like /audit/ | stats count(*) as eventos by verb | sort eventos desc | limit 8'
+estado: Complete | registros escaneados: 14385 | resultados: 8
+get | 6030
+update | 3269
+watch | 1379
+create | 1006
+patch | 630
+list | 202
+delete | 8
+deletecollection | 2
+
+$ bash scripts/evidencias/logs_insights.sh /aws/eks/ep3-istio/cluster 30 'filter @logStream like /audit/ and objectRef.namespace="trafico" and verb="patch" | fields @timestamp, user.username, objectRef.resource, objectRef.name | limit 5'
+estado: Complete | registros escaneados: 1611 | resultados: 5
+2026-12-02 22:13:11.342 | system:node:ip-192-168-12-163.ec2.internal | pods | traffic-generator-744db5789-7fh9c
+2026-12-02 22:13:11.342 | system:node:ip-192-168-12-163.ec2.internal | pods | traffic-generator-744db5789-xzmgs
+2026-12-02 22:13:11.341 | system:node:ip-192-168-12-163.ec2.internal | pods | traffic-generator-744db5789-4frkv
+2026-12-02 22:13:10.336 | system:node:ip-192-168-46-60.ec2.internal | pods | traffic-generator-744db5789-5ssn9
+2026-12-02 22:13:10.334 | system:node:ip-192-168-12-163.ec2.internal | pods | traffic-generator-744db5789-4frkv
+

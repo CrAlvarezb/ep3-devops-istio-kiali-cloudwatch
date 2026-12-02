@@ -1,0 +1,18 @@
+$ istioctl version
+client version: 1.32.0
+control plane version: 1.32.0
+data plane version: 1.32.0 (8 proxies)
+
+$ kubectl get pods -n istio-system -o wide
+NAME                                   READY   STATUS    RESTARTS   AGE   IP               NODE                            NOMINATED NODE   READINESS GATES
+istio-egressgateway-7997799dd7-v7vvs   1/1     Running   0          83s   192.168.35.29    ip-192-168-46-60.ec2.internal   <none>           <none>
+istio-ingressgateway-6f86cd75c-kx7bl   1/1     Running   0          83s   192.168.47.174   ip-192-168-46-60.ec2.internal   <none>           <none>
+istiod-cc7cf69df-xz696                 1/1     Running   0          93s   192.168.38.186   ip-192-168-46-60.ec2.internal   <none>           <none>
+
+$ kubectl get svc -n istio-system
+NAME                          TYPE           CLUSTER-IP       EXTERNAL-IP                                                              PORT(S)                                                                      AGE
+istio-egressgateway           ClusterIP      10.100.160.33    <none>                                                                   80/TCP,443/TCP                                                               85s
+istio-ingressgateway          LoadBalancer   10.100.234.69    ae788e946b95f4feeb898035c555ea33-588738131.us-east-1.elb.amazonaws.com   15021:31443/TCP,80:30327/TCP,443:31384/TCP,31400:30111/TCP,15443:31862/TCP   84s
+istiod                        ClusterIP      10.100.170.166   <none>                                                                   15010/TCP,15012/TCP,443/TCP,15014/TCP                                        95s
+istiod-revision-tag-default   ClusterIP      10.100.126.55    <none>                                                                   15010/TCP,15012/TCP,443/TCP,15014/TCP                                        74s
+

@@ -1,0 +1,33 @@
+# Inyección de fallas controlada para observar ERRORES y LATENCIA en Kiali.
+#  - ratings: 20% de las solicitudes responde HTTP 500 (aparece en rojo en el grafo)
+#  - details: 10% de las solicitudes recibe un retardo de 1.5 s (sube la latencia p95/p99)
+# Requiere destination-rule-all.yaml (define los subsets v1, v2, v3).
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: ratings
+  namespace: bookinfo
+spec:
+  hosts: [ratings]
+  http:
+  - fault:
+      abort:
+        percentage: { value: 20 }
+        httpStatus: 500
+    route:
+    - destination: { host: ratings, subset: v1 }
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: details
+  namespace: bookinfo
+spec:
+  hosts: [details]
+  http:
+  - fault:
+      delay:
+        percentage: { value: 10 }
+        fixedDelay: 1.5s
+    route:
+    - destination: { host: details, subset: v1 }

@@ -1,0 +1,33 @@
+$ aws --version
+aws-cli/2.36.49 Python/3.14.6 Windows/11 exe/AMD64
+
+$ kubectl version --client
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+
+$ eksctl version
+0.232.0
+
+$ istioctl version --remote=false
+client version: 1.32.0
+
+$ helm version --short
+v4.3.2+g8346aaa
+
+$ aws sts get-caller-identity --query '{Cuenta:Account,Rol:Arn}' --output table
+--------------------------------------------------------------------------------------------
+|                                     GetCallerIdentity                                    |
++--------+---------------------------------------------------------------------------------+
+|  Cuenta|  168930222387                                                                   |
+|  Rol   |  arn:aws:sts::168930222387:assumed-role/voclabs/user3303849=Cristian___lvarez   |
++--------+---------------------------------------------------------------------------------+
+
+$ aws iam get-role --role-name LabRole --query 'Role.{Rol:RoleName,ARN:Arn}' --output table
+-------------------------------------------------------
+|                       GetRole                       |
++------------------------------------------+----------+
+|                    ARN                   |   Rol    |
++------------------------------------------+----------+
+|  arn:aws:iam::168930222387:role/LabRole  |  LabRole |
++------------------------------------------+----------+
+

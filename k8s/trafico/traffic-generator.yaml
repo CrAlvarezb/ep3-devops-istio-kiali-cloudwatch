@@ -1,0 +1,40 @@
+# Generador de tráfico continuo hacia Bookinfo a través del Istio Ingress Gateway.
+# Al estar en un namespace con sidecar, aparece como nodo de origen en el grafo de Kiali.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: trafico
+  labels:
+    istio-injection: enabled
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: traffic-generator
+  namespace: trafico
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: traffic-generator }
+  template:
+    metadata:
+      labels: { app: traffic-generator, version: v1 }
+    spec:
+      containers:
+      - name: curl
+        image: curlimages/curl:8.11.1
+        resources:
+          requests: { cpu: 20m, memory: 32Mi }
+          limits: { cpu: 200m, memory: 64Mi }
+        command: ["/bin/sh", "-c"]
+        args:
+        - |
+          URL=http://istio-ingressgateway.istio-system.svc.cluster.local/productpage
+          echo "Generando trafico hacia $URL"
+          while true; do
+            for i in 1 2 3 4 5; do
+              curl -s -o /dev/null -w "%{http_code} %{time_total}s\n" "$URL"
+            done
+            curl -s -o /dev/null http://istio-ingressgateway.istio-system.svc.cluster.local/api/v1/products/1/reviews
+            sleep 1
+          done

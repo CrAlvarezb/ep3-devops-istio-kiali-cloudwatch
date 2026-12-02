@@ -1,0 +1,29 @@
+$ bash scripts/evidencias/logs_insights.sh /aws/containerinsights/ep3-istio/application 15 'stats count(*) as lineas by kubernetes.namespace_name, kubernetes.container_name | sort lineas desc | limit 12'
+estado: Complete | registros escaneados: 24808 | resultados: 12
+amazon-cloudwatch | otc-container | 16516
+bookinfo | istio-proxy | 3688
+bookinfo | details | 1032
+istio-system | istio-proxy | 662
+trafico | istio-proxy | 641
+istio-system | discovery | 638
+trafico | curl | 541
+bookinfo | ratings | 359
+amazon-cloudwatch | manager | 84
+bookinfo | reviews | 74
+istio-system | kiali | 24
+amazon-cloudwatch | fluent-bit | 9
+
+$ bash scripts/evidencias/logs_insights.sh /aws/containerinsights/ep3-istio/application 15 'fields @timestamp, kubernetes.pod_name, log | filter kubernetes.namespace_name="bookinfo" and kubernetes.container_name="istio-proxy" and log like / 500 / | sort @timestamp desc | limit 6'
+estado: Complete | registros escaneados: 25090 | resultados: 6
+2026-12-02 22:12:26.651 | reviews-v3-689b477554-z6xrv | [2026-12-02T22:12:25.827Z] "GET /ratings/0 HTTP/1.1" 500 FI fault_filter_abort - "-" 0 18 0 - "-" "curl/8.11.1" "9a276ce0-6fd7-940a-9957-156a9555e35a"
+2026-12-02 22:12:25.653 | reviews-v3-689b477554-z6xrv | [2026-12-02T22:12:24.681Z] "GET /ratings/0 HTTP/1.1" 500 FI fault_filter_abort - "-" 0 18 0 - "-" "curl/8.11.1" "f3fde80d-5a87-9ad2-8444-ab84dcec4b43"
+2026-12-02 22:12:18.657 | reviews-v3-689b477554-z6xrv | [2026-12-02T22:12:17.780Z] "GET /ratings/0 HTTP/1.1" 500 FI fault_filter_abort - "-" 0 18 0 - "-" "curl/8.11.1" "6294a4d9-b301-9783-b919-418148bf18c2"
+2026-12-02 22:12:18.657 | reviews-v3-689b477554-z6xrv | [2026-12-02T22:12:17.921Z] "GET /ratings/0 HTTP/1.1" 500 FI fault_filter_abort - "-" 0 18 0 - "-" "curl/8.11.1" "4a7c2809-49c7-9c97-9467-caffe26893ae"
+2026-12-02 22:12:18.657 | reviews-v3-689b477554-z6xrv | [2026-12-02T22:12:17.962Z] "GET /ratings/0 HTTP/1.1" 500 FI fault_filter_abort - "-" 0 18 0 - "-" "curl/8.11.1" "9869e207-134e-9b1a-b258-3dc84b6849fb"
+2026-12-02 22:12:14.311 | reviews-v2-6f7fbdc6fd-wkvzd | [2026-12-02T22:12:13.871Z] "GET /ratings/0 HTTP/1.1" 500 FI fault_filter_abort - "-" 0 18 0 - "-" "curl/8.11.1" "b8eb3f17-b74a-917d-b8d3-d151f8f15c7f"
+
+$ bash scripts/evidencias/logs_insights.sh /aws/containerinsights/ep3-istio/application 15 'filter kubernetes.container_name="istio-proxy" and kubernetes.namespace_name="bookinfo" | parse log /\" (?<code>\d{3}) / | stats count(*) as solicitudes by code | sort solicitudes desc'
+estado: Complete | registros escaneados: 26069 | resultados: 2
+200 | 3930
+500 | 81
+

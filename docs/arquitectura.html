@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Arquitectura de observabilidad - EP3</title>
+<style>
+  body{margin:0;background:#fff;font-family:'Segoe UI',Arial,sans-serif;color:#1f2937}
+  svg text{font-family:'Segoe UI',Arial,sans-serif}
+</style></head><body>
+<svg width="1400" height="860" viewBox="0 0 1400 860" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+  </defs>
+  <text x="700" y="34" text-anchor="middle" font-size="24" font-weight="700">Arquitectura de observabilidad · EKS + Istio + Kiali/Prometheus + CloudWatch</text>
+  <text x="700" y="58" text-anchor="middle" font-size="14" fill="#6b7280">AWS Academy Learner Lab · us-east-1 · clúster ep3-istio (Kubernetes 1.35) · roles: LabRole (sin IAM nuevos)</text>
+
+  <!-- Usuarios -->
+  <rect x="30" y="110" width="170" height="70" rx="10" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="115" y="140" text-anchor="middle" font-size="15" font-weight="600">Equipo DevOps</text>
+  <text x="115" y="160" text-anchor="middle" font-size="12" fill="#6b7280">navegador / kubectl</text>
+  <rect x="30" y="300" width="170" height="70" rx="10" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="115" y="330" text-anchor="middle" font-size="15" font-weight="600">Usuarios Bookinfo</text>
+  <text x="115" y="350" text-anchor="middle" font-size="12" fill="#6b7280">HTTP /productpage</text>
+
+  <!-- AWS cloud -->
+  <rect x="240" y="80" width="1130" height="760" rx="14" fill="#fffaf0" stroke="#f59e0b" stroke-dasharray="6 4"/>
+  <text x="258" y="104" font-size="14" font-weight="700" fill="#b45309">AWS Cloud (Learner Lab)</text>
+
+  <!-- ELBs -->
+  <rect x="270" y="120" width="150" height="56" rx="8" fill="#fde68a" stroke="#d97706"/>
+  <text x="345" y="144" text-anchor="middle" font-size="13" font-weight="600">ELB kiali-lb</text>
+  <text x="345" y="162" text-anchor="middle" font-size="11">Service LoadBalancer :80</text>
+  <rect x="270" y="308" width="150" height="56" rx="8" fill="#fde68a" stroke="#d97706"/>
+  <text x="345" y="332" text-anchor="middle" font-size="13" font-weight="600">ELB ingressgateway</text>
+  <text x="345" y="350" text-anchor="middle" font-size="11">Service LoadBalancer :80</text>
+  <line x1="200" y1="145" x2="268" y2="146" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="200" y1="335" x2="268" y2="336" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- EKS -->
+  <rect x="450" y="112" width="640" height="700" rx="12" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="468" y="136" font-size="15" font-weight="700" fill="#4338ca">Amazon EKS · ep3-istio · nodegroup ng-istio (2 × t3.large)</text>
+
+  <!-- istio-system -->
+  <rect x="470" y="150" width="600" height="160" rx="10" fill="#fff" stroke="#2563eb"/>
+  <text x="486" y="172" font-size="13" font-weight="700" fill="#1d4ed8">namespace istio-system — Plano de control y observabilidad de la MALLA</text>
+  <rect x="486" y="186" width="130" height="50" rx="7" fill="#dbeafe" stroke="#2563eb"/><text x="551" y="208" text-anchor="middle" font-size="13" font-weight="600">istiod</text><text x="551" y="225" text-anchor="middle" font-size="10">config + certificados mTLS</text>
+  <rect x="630" y="186" width="130" height="50" rx="7" fill="#dbeafe" stroke="#2563eb"/><text x="695" y="208" text-anchor="middle" font-size="13" font-weight="600">Kiali</text><text x="695" y="225" text-anchor="middle" font-size="10">grafo, salud, config</text>
+  <rect x="774" y="186" width="130" height="50" rx="7" fill="#dbeafe" stroke="#2563eb"/><text x="839" y="208" text-anchor="middle" font-size="13" font-weight="600">Prometheus</text><text x="839" y="225" text-anchor="middle" font-size="10">métricas istio_*</text>
+  <rect x="918" y="186" width="136" height="50" rx="7" fill="#dbeafe" stroke="#2563eb"/><text x="986" y="208" text-anchor="middle" font-size="12" font-weight="600">ingress/egress gw</text><text x="986" y="225" text-anchor="middle" font-size="10">Envoy de borde</text>
+  <line x1="760" y1="211" x2="772" y2="211" stroke="#2563eb" stroke-width="2"/>
+  <text x="704" y="290" text-anchor="middle" font-size="11" fill="#1d4ed8">Kiali consulta Prometheus (PromQL) y la API de Kubernetes/istiod para construir el grafo</text>
+  <line x1="839" y1="236" x2="839" y2="268" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- bookinfo -->
+  <rect x="470" y="330" width="600" height="250" rx="10" fill="#fff" stroke="#16a34a"/>
+  <text x="486" y="352" font-size="13" font-weight="700" fill="#15803d">namespace bookinfo (istio-injection=enabled) — pods 2/2: app + sidecar Envoy</text>
+  <g font-size="12">
+    <rect x="490" y="370" width="130" height="48" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="555" y="392" text-anchor="middle" font-weight="600">productpage v1</text><text x="555" y="408" text-anchor="middle" font-size="10">+ envoy</text>
+    <rect x="690" y="370" width="110" height="48" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="745" y="392" text-anchor="middle" font-weight="600">details v1</text><text x="745" y="408" text-anchor="middle" font-size="10">delay 10% 1.5s</text>
+    <rect x="690" y="440" width="110" height="40" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="745" y="465" text-anchor="middle" font-weight="600">reviews v1</text>
+    <rect x="690" y="488" width="110" height="40" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="745" y="513" text-anchor="middle" font-weight="600">reviews v2</text>
+    <rect x="690" y="536" width="110" height="40" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="745" y="561" text-anchor="middle" font-weight="600">reviews v3</text>
+    <rect x="880" y="500" width="130" height="48" rx="7" fill="#fee2e2" stroke="#dc2626"/><text x="945" y="522" text-anchor="middle" font-weight="600">ratings v1</text><text x="945" y="538" text-anchor="middle" font-size="10">abort 20% HTTP 500</text>
+  </g>
+  <line x1="620" y1="394" x2="688" y2="394" stroke="#374151" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="620" y1="405" x2="688" y2="460" stroke="#374151" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="620" y1="410" x2="688" y2="508" stroke="#374151" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="620" y1="414" x2="688" y2="556" stroke="#374151" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="800" y1="508" x2="878" y2="520" stroke="#374151" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="800" y1="556" x2="878" y2="532" stroke="#374151" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="420" y1="336" x2="488" y2="390" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M420 160 C 455 205, 560 211, 628 211" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- trafico -->
+  <rect x="470" y="596" width="290" height="60" rx="10" fill="#fff" stroke="#7c3aed"/>
+  <text x="486" y="618" font-size="13" font-weight="700" fill="#6d28d9">namespace trafico</text>
+  <text x="486" y="640" font-size="12">traffic-generator (curl en bucle → gateway)</text>
+
+  <!-- amazon-cloudwatch -->
+  <rect x="780" y="596" width="290" height="200" rx="10" fill="#fff" stroke="#d97706"/>
+  <text x="796" y="618" font-size="13" font-weight="700" fill="#b45309">namespace amazon-cloudwatch</text>
+  <text x="796" y="638" font-size="11" fill="#6b7280">add-on amazon-cloudwatch-observability</text>
+  <rect x="796" y="650" width="258" height="40" rx="7" fill="#ffedd5" stroke="#d97706"/><text x="925" y="675" text-anchor="middle" font-size="12" font-weight="600">CloudWatch Agent (DaemonSet)</text>
+  <rect x="796" y="698" width="258" height="40" rx="7" fill="#ffedd5" stroke="#d97706"/><text x="925" y="723" text-anchor="middle" font-size="12" font-weight="600">Fluent Bit (DaemonSet) → logs</text>
+  <text x="925" y="770" text-anchor="middle" font-size="11" fill="#92400e">lee kubelet/cAdvisor y /var/log/containers en cada nodo</text>
+
+  <!-- telemetry arrows mesh -->
+  <path d="M1070 440 C 1100 440, 1100 220, 908 222" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#b)"/>
+  <text x="1112" y="250" font-size="11" fill="#1d4ed8" transform="rotate(90 1112 250)">scrape métricas Envoy :15090</text>
+
+  <!-- CloudWatch service -->
+  <rect x="1120" y="420" width="230" height="380" rx="12" fill="#fff7ed" stroke="#d97706"/>
+  <text x="1235" y="446" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">Amazon CloudWatch</text>
+  <rect x="1136" y="462" width="198" height="70" rx="8" fill="#ffedd5" stroke="#d97706"/>
+  <text x="1235" y="486" text-anchor="middle" font-size="13" font-weight="600">Container Insights</text>
+  <text x="1235" y="504" text-anchor="middle" font-size="10">CPU · memoria · red · reinicios</text>
+  <text x="1235" y="518" text-anchor="middle" font-size="10">clúster / nodo / namespace / pod</text>
+  <rect x="1136" y="544" width="198" height="110" rx="8" fill="#ffedd5" stroke="#d97706"/>
+  <text x="1235" y="566" text-anchor="middle" font-size="13" font-weight="600">CloudWatch Logs</text>
+  <text x="1235" y="584" text-anchor="middle" font-size="10">/aws/containerinsights/…/application</text>
+  <text x="1235" y="598" text-anchor="middle" font-size="10">…/dataplane · …/host · …/performance</text>
+  <text x="1235" y="612" text-anchor="middle" font-size="10">/aws/eks/ep3-istio/cluster</text>
+  <text x="1235" y="626" text-anchor="middle" font-size="10">(api · audit · authenticator)</text>
+  <rect x="1136" y="666" width="198" height="56" rx="8" fill="#ffedd5" stroke="#d97706"/>
+  <text x="1235" y="690" text-anchor="middle" font-size="13" font-weight="600">Logs Insights / Alarmas</text>
+  <text x="1235" y="708" text-anchor="middle" font-size="10">consultas, umbrales de CPU/memoria</text>
+  <line x1="1054" y1="670" x2="1134" y2="500" stroke="#d97706" stroke-width="2" marker-end="url(#o)"/>
+  <line x1="1054" y1="718" x2="1134" y2="600" stroke="#d97706" stroke-width="2" marker-end="url(#o)"/>
+  <path d="M1090 140 C 1250 140, 1250 300, 1235 418" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#o)"/>
+  <text x="1200" y="210" font-size="11" fill="#92400e">logs plano de control EKS</text>
+
+  <!-- leyenda -->
+  <rect x="30" y="460" width="190" height="220" rx="10" fill="#fff" stroke="#d1d5db"/>
+  <text x="44" y="484" font-size="13" font-weight="700">Capas observadas</text>
+  <rect x="44" y="498" width="14" height="14" fill="#dbeafe" stroke="#2563eb"/><text x="66" y="510" font-size="12">MALLA (L7): Kiali +</text>
+  <text x="66" y="526" font-size="12">Prometheus → tráfico,</text>
+  <text x="66" y="542" font-size="12">latencia, errores, mTLS</text>
+  <rect x="44" y="560" width="14" height="14" fill="#ffedd5" stroke="#d97706"/><text x="66" y="572" font-size="12">INFRAESTRUCTURA:</text>
+  <text x="66" y="588" font-size="12">CloudWatch → CPU,</text>
+  <text x="66" y="604" font-size="12">memoria, nodos, logs</text>
+  <line x1="44" y1="630" x2="80" y2="630" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/><text x="88" y="634" font-size="11">telemetría malla</text>
+  <line x1="44" y1="654" x2="80" y2="654" stroke="#d97706" stroke-width="2"/><text x="88" y="658" font-size="11">telemetría infra</text>
+</svg>
+</body></html>

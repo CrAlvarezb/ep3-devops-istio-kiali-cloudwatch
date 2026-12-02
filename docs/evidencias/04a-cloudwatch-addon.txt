@@ -1,0 +1,45 @@
+$ aws eks describe-addon --cluster-name ep3-istio --addon-name amazon-cloudwatch-observability --query 'addon.{Addon:addonName,Version:addonVersion,Estado:status}' --output table
+--------------------------------------------------------------------
+|                           DescribeAddon                          |
++----------------------------------+---------+---------------------+
+|               Addon              | Estado  |       Version       |
++----------------------------------+---------+---------------------+
+|  amazon-cloudwatch-observability |  ACTIVE |  v8.0.1-eksbuild.1  |
++----------------------------------+---------+---------------------+
+
+$ kubectl get daemonset,deploy,pods -n amazon-cloudwatch
+NAME                                                         DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR              AGE
+daemonset.apps/cloudwatch-agent                              2         2         2       2            2           kubernetes.io/os=linux     9m45s
+daemonset.apps/cloudwatch-agent-windows                      0         0         0       0            0           kubernetes.io/os=windows   9m39s
+daemonset.apps/cloudwatch-agent-windows-container-insights   0         0         0       0            0           kubernetes.io/os=windows   9m37s
+daemonset.apps/dcgm-exporter                                 0         0         0       0            0           kubernetes.io/os=linux     9m45s
+daemonset.apps/fluent-bit                                    2         2         2       2            2           kubernetes.io/os=linux     9m51s
+daemonset.apps/fluent-bit-windows                            0         0         0       0            0           kubernetes.io/os=windows   9m51s
+daemonset.apps/neuron-monitor                                0         0         0       0            0           kubernetes.io/os=linux     9m45s
+
+NAME                                                                 READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/amazon-cloudwatch-observability-controller-manager   1/1     1            1           9m52s
+
+NAME                                                                  READY   STATUS    RESTARTS   AGE
+pod/amazon-cloudwatch-observability-controller-manager-6b888c42wcs7   1/1     Running   0          9m52s
+pod/cloudwatch-agent-pgdfg                                            1/1     Running   0          9m46s
+pod/cloudwatch-agent-zjrf4                                            1/1     Running   0          9m46s
+pod/fluent-bit-2fjjd                                                  1/1     Running   0          9m52s
+pod/fluent-bit-kd4t4                                                  1/1     Running   0          9m52s
+
+$ aws logs describe-log-groups --log-group-name-prefix /aws/ --query "logGroups[?contains(logGroupName,'ep3-istio')].{LogGroup:logGroupName,RetencionDias:retentionInDays,Bytes:storedBytes}" --output table
+----------------------------------------------------------------------------
+|                             DescribeLogGroups                            |
++-------+------------------------------------------------+-----------------+
+| Bytes |                   LogGroup                     |  RetencionDias  |
++-------+------------------------------------------------+-----------------+
+|  0    |  /aws/containerinsights/ep3-istio/application  |  1              |
+|  0    |  /aws/containerinsights/ep3-istio/dataplane    |  1              |
+|  0    |  /aws/containerinsights/ep3-istio/host         |  1              |
+|  0    |  /aws/containerinsights/ep3-istio/performance  |  1              |
+|  0    |  /aws/eks/ep3-istio/cluster                    |  1              |
++-------+------------------------------------------------+-----------------+
+
+$ aws cloudwatch list-metrics --namespace ContainerInsights --dimensions Name=ClusterName,Value=ep3-istio --query 'length(Metrics)'
+2448
+

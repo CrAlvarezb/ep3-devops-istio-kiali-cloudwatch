@@ -1,0 +1,68 @@
+✔ No issues found when checking the cluster. Istio is safe to install or upgrade!
+  To get started, check out https://istio.io/latest/docs/setup/getting-started/.
+        |\          
+        | \         
+        |  \        
+        |   \       
+      /||    \      
+     / ||     \     
+    /  ||      \    
+   /   ||       \   
+  /    ||        \  
+ /     ||         \ 
+/______||__________\
+____________________
+  \__       _____/  
+     \_____/        
+
+
+- Processing resources for Istio core.
+✔ Istio core installed ⛵️
+- Processing resources for Istiod.
+- Processing resources for Istiod. Waiting for Deployment/istio-system/istiod
+✔ Istiod installed 🧠
+- Processing resources for Egress gateways, Ingress gateways.
+- Processing resources for Egress gateways, Ingress gateways. Waiting for Dep...
+✔ Egress gateways installed 🛫
+✔ Ingress gateways installed 🛬
+- Pruning removed resources
+✔ Installation completeError: unknown command "verify-install" for "istioctl"
+Run 'istioctl --help' for usage.
+namespace/bookinfo created
+service/details created
+serviceaccount/bookinfo-details created
+deployment.apps/details-v1 created
+service/ratings created
+serviceaccount/bookinfo-ratings created
+deployment.apps/ratings-v1 created
+service/reviews created
+serviceaccount/bookinfo-reviews created
+deployment.apps/reviews-v1 created
+deployment.apps/reviews-v2 created
+deployment.apps/reviews-v3 created
+service/productpage created
+serviceaccount/bookinfo-productpage created
+deployment.apps/productpage-v1 created
+gateway.networking.istio.io/bookinfo-gateway created
+virtualservice.networking.istio.io/bookinfo created
+destinationrule.networking.istio.io/productpage created
+destinationrule.networking.istio.io/reviews created
+destinationrule.networking.istio.io/ratings created
+destinationrule.networking.istio.io/details created
+pod/details-v1-764c46cfdb-5f4v8 condition met
+pod/productpage-v1-85664dccbc-vbqf6 condition met
+pod/ratings-v1-779fdc7f86-szqfn condition met
+pod/reviews-v1-85964f9f98-gsrxh condition met
+pod/reviews-v2-6f7fbdc6fd-wkvzd condition met
+pod/reviews-v3-689b477554-z6xrv condition met
+NAME                              READY   STATUS    RESTARTS   AGE
+details-v1-764c46cfdb-5f4v8       2/2     Running   0          27s
+productpage-v1-85664dccbc-vbqf6   2/2     Running   0          23s
+ratings-v1-779fdc7f86-szqfn       2/2     Running   0          26s
+reviews-v1-85964f9f98-gsrxh       2/2     Running   0          25s
+reviews-v2-6f7fbdc6fd-wkvzd       2/2     Running   0          24s
+reviews-v3-689b477554-z6xrv       2/2     Running   0          23s
+Error [IST0173] (DestinationRule bookinfo/ratings) The Subset v2-mysql defined in the DestinationRule does not select any pods. Which may lead to 503 UH (NoHealthyUpstream).
+Error [IST0173] (DestinationRule bookinfo/ratings) The Subset v2-mysql-vm defined in the DestinationRule does not select any pods. Which may lead to 503 UH (NoHealthyUpstream).
+Error: Analyzers found issues when analyzing namespace: bookinfo.
+See https://istio.io/v1.32/docs/reference/config/analysis for more information about causes and resolutions.

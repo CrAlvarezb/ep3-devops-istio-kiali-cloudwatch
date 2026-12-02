@@ -1,0 +1,22 @@
+serviceaccount/prometheus created
+configmap/prometheus created
+clusterrole.rbac.authorization.k8s.io/prometheus created
+clusterrolebinding.rbac.authorization.k8s.io/prometheus created
+service/prometheus created
+deployment.apps/prometheus created
+serviceaccount/kiali created
+configmap/kiali created
+clusterrole.rbac.authorization.k8s.io/kiali created
+clusterrolebinding.rbac.authorization.k8s.io/kiali created
+service/kiali created
+deployment.apps/kiali created
+service/kiali-lb created
+deployment "prometheus" successfully rolled out
+Waiting for deployment "kiali" rollout to finish: 0 of 1 updated replicas are available...
+deployment "kiali" successfully rolled out
+namespace/trafico created
+deployment.apps/traffic-generator created
+virtualservice.networking.istio.io/ratings created
+virtualservice.networking.istio.io/details created
+Kiali:     http://aae9339c0adb8446aac75b150bfe0abb-1016533150.us-east-1.elb.amazonaws.com/kiali
+Bookinfo:  http://ae788e946b95f4feeb898035c555ea33-588738131.us-east-1.elb.amazonaws.com/productpage

@@ -1,0 +1,37 @@
+$ kubectl get ns bookinfo --show-labels
+NAME       STATUS   AGE   LABELS
+bookinfo   Active   73s   istio-injection=enabled,kubernetes.io/metadata.name=bookinfo
+
+$ kubectl get pods -n bookinfo -o wide
+NAME                              READY   STATUS    RESTARTS   AGE   IP               NODE                             NOMINATED NODE   READINESS GATES
+details-v1-764c46cfdb-5f4v8       2/2     Running   0          70s   192.168.36.205   ip-192-168-46-60.ec2.internal    <none>           <none>
+productpage-v1-85664dccbc-vbqf6   2/2     Running   0          66s   192.168.1.11     ip-192-168-12-163.ec2.internal   <none>           <none>
+ratings-v1-779fdc7f86-szqfn       2/2     Running   0          69s   192.168.49.95    ip-192-168-46-60.ec2.internal    <none>           <none>
+reviews-v1-85964f9f98-gsrxh       2/2     Running   0          68s   192.168.39.36    ip-192-168-46-60.ec2.internal    <none>           <none>
+reviews-v2-6f7fbdc6fd-wkvzd       2/2     Running   0          67s   192.168.15.126   ip-192-168-12-163.ec2.internal   <none>           <none>
+reviews-v3-689b477554-z6xrv       2/2     Running   0          66s   192.168.33.250   ip-192-168-46-60.ec2.internal    <none>           <none>
+
+$ kubectl get pods -n bookinfo -o custom-columns='POD:.metadata.name,CONTENEDORES:.spec.containers[*].name,INIT:.spec.initContainers[*].name'
+POD                               CONTENEDORES   INIT
+details-v1-764c46cfdb-5f4v8       details        istio-init,istio-proxy
+productpage-v1-85664dccbc-vbqf6   productpage    istio-init,istio-proxy
+ratings-v1-779fdc7f86-szqfn       ratings        istio-init,istio-proxy
+reviews-v1-85964f9f98-gsrxh       reviews        istio-init,istio-proxy
+reviews-v2-6f7fbdc6fd-wkvzd       reviews        istio-init,istio-proxy
+reviews-v3-689b477554-z6xrv       reviews        istio-init,istio-proxy
+
+$ istioctl proxy-status
+NAME                                                  CLUSTER        ISTIOD                     VERSION     SUBSCRIBED TYPES
+details-v1-764c46cfdb-5f4v8.bookinfo                  Kubernetes     istiod-cc7cf69df-xz696     1.32.0      4 (CDS,LDS,EDS,RDS)
+istio-egressgateway-7997799dd7-v7vvs.istio-system     Kubernetes     istiod-cc7cf69df-xz696     1.32.0      3 (CDS,LDS,EDS)
+istio-ingressgateway-6f86cd75c-kx7bl.istio-system     Kubernetes     istiod-cc7cf69df-xz696     1.32.0      4 (CDS,LDS,EDS,RDS)
+productpage-v1-85664dccbc-vbqf6.bookinfo              Kubernetes     istiod-cc7cf69df-xz696     1.32.0      4 (CDS,LDS,EDS,RDS)
+ratings-v1-779fdc7f86-szqfn.bookinfo                  Kubernetes     istiod-cc7cf69df-xz696     1.32.0      4 (CDS,LDS,EDS,RDS)
+reviews-v1-85964f9f98-gsrxh.bookinfo                  Kubernetes     istiod-cc7cf69df-xz696     1.32.0      4 (CDS,LDS,EDS,RDS)
+reviews-v2-6f7fbdc6fd-wkvzd.bookinfo                  Kubernetes     istiod-cc7cf69df-xz696     1.32.0      4 (CDS,LDS,EDS,RDS)
+reviews-v3-689b477554-z6xrv.bookinfo                  Kubernetes     istiod-cc7cf69df-xz696     1.32.0      4 (CDS,LDS,EDS,RDS)
+
+$ istioctl analyze -n bookinfo
+
+✔ No validation issues found when analyzing namespace: bookinfo.
+

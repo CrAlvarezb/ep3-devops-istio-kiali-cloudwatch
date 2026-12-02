@@ -1,0 +1,24 @@
+$ kubectl get deploy traffic-generator -n trafico
+NAME                READY   UP-TO-DATE   AVAILABLE   AGE
+traffic-generator   6/6     6            6           8m55s
+
+$ kubectl top nodes
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+ip-192-168-12-163.ec2.internal   539m         27%      1584Mi          22%         
+ip-192-168-46-60.ec2.internal    461m         23%      1390Mi          19%         
+
+$ kubectl top pods -n bookinfo --containers
+POD                               NAME          CPU(cores)   MEMORY(bytes)   
+details-v1-764c46cfdb-5f4v8       details       20m          15Mi            
+details-v1-764c46cfdb-5f4v8       istio-proxy   15m          37Mi            
+productpage-v1-85664dccbc-vbqf6   istio-proxy   52m          40Mi            
+productpage-v1-85664dccbc-vbqf6   productpage   149m         273Mi           
+ratings-v1-779fdc7f86-szqfn       istio-proxy   11m          37Mi            
+ratings-v1-779fdc7f86-szqfn       ratings       7m           15Mi            
+reviews-v1-85964f9f98-gsrxh       istio-proxy   8m           38Mi            
+reviews-v1-85964f9f98-gsrxh       reviews       25m          87Mi            
+reviews-v2-6f7fbdc6fd-wkvzd       istio-proxy   12m          37Mi            
+reviews-v2-6f7fbdc6fd-wkvzd       reviews       114m         93Mi            
+reviews-v3-689b477554-z6xrv       istio-proxy   12m          38Mi            
+reviews-v3-689b477554-z6xrv       reviews       46m          100Mi           
+

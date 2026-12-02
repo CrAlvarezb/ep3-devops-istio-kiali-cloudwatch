@@ -1,0 +1,46 @@
+# EP3 DOY0101 - Clúster EKS para Istio + Kiali + CloudWatch
+# Respeta los límites de AWS Academy Learner Lab:
+#  - NO crea roles IAM: usa el rol existente "LabRole" tanto para el plano de control
+#    como para los nodos (serviceRoleARN / instanceRoleARN).
+#  - NO crea proveedor OIDC (withOIDC: false), ya que el Lab no permite IAM nuevos.
+#  - Región us-east-1 y tipo de instancia t3.large (permitidos en el Lab).
+# Uso:  eksctl create cluster -f cluster/cluster.yaml
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: ep3-istio
+  region: us-east-1
+  version: "1.35"          # versión en soporte estándar y compatible con Istio 1.32
+  tags:
+    proyecto: EP3-DOY0101
+    ambiente: learner-lab
+
+iam:
+  serviceRoleARN: arn:aws:iam::168930222387:role/LabRole
+  withOIDC: false
+
+availabilityZones: ["us-east-1a", "us-east-1b"]
+
+managedNodeGroups:
+  - name: ng-istio
+    instanceType: t3.large  # 2 vCPU / 8 GiB, hasta 35 pods por nodo (Istio + addons)
+    desiredCapacity: 2
+    minSize: 2
+    maxSize: 3
+    volumeSize: 30
+    amiFamily: AmazonLinux2023
+    labels: { rol: workers-malla }
+    iam:
+      instanceRoleARN: arn:aws:iam::168930222387:role/LabRole
+
+addons:
+  - name: vpc-cni
+  - name: coredns
+  - name: kube-proxy
+
+# Logs del plano de control hacia CloudWatch Logs (/aws/eks/ep3-istio/cluster)
+cloudWatch:
+  clusterLogging:
+    enableTypes: ["api", "audit", "authenticator"]
+    logRetentionInDays: 1

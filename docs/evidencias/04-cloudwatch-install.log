@@ -1,0 +1,26 @@
+{
+    "addon": {
+        "addonName": "amazon-cloudwatch-observability",
+        "clusterName": "ep3-istio",
+        "status": "CREATING",
+        "addonVersion": "v8.0.1-eksbuild.1",
+        "health": {
+            "issues": []
+        },
+        "addonArn": "arn:aws:eks:us-east-1:168930222387:addon/ep3-istio/amazon-cloudwatch-observability/3ed11c66-9144-9b3d-596b-db2152c8cef5",
+        "createdAt": "2026-12-02T19:08:17.917000-03:00",
+        "modifiedAt": "2026-12-02T19:08:17.931000-03:00",
+        "tags": {},
+        "namespaceConfig": {
+            "namespace": "amazon-cloudwatch"
+        }
+    }
+}
+NAME                                                              READY   STATUS    RESTARTS   AGE
+amazon-cloudwatch-observability-controller-manager-6b888c42wcs7   1/1     Running   0          34s
+cloudwatch-agent-pgdfg                                            1/1     Running   0          28s
+cloudwatch-agent-zjrf4                                            1/1     Running   0          28s
+fluent-bit-2fjjd                                                  1/1     Running   0          34s
+fluent-bit-kd4t4                                                  1/1     Running   0          34s
+
+aws: [ERROR]: An error occurred (InvalidParameterException) when calling the DescribeLogGroups operation: 1 validation error detected: Value at 'logGroupNamePrefix' failed to satisfy constraint: Member must satisfy regular expression pattern: [\.\-_/#A-Za-z0-9]+

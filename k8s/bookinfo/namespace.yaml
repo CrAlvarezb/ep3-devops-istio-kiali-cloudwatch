@@ -1,0 +1,7 @@
+# Namespace de trabajo con inyección automática de sidecars Envoy (Istio)
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: bookinfo
+  labels:
+    istio-injection: enabled

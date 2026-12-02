@@ -1,0 +1,88 @@
+namespace "trafico" deleted
+deployment.apps "traffic-generator" deleted from trafico namespace
+service "kiali-lb" deleted from istio-system namespace
+All Istio resources will be pruned from the cluster
+
+  Removed apps/v1, Kind=Deployment/istio-egressgateway.istio-system.
+  Removed apps/v1, Kind=Deployment/istio-ingressgateway.istio-system.
+  Removed apps/v1, Kind=Deployment/istiod.istio-system.
+  Removed /v1, Kind=Service/istio-egressgateway.istio-system.
+  Removed /v1, Kind=Service/istio-ingressgateway.istio-system.
+  Removed /v1, Kind=Service/istiod.istio-system.
+  Removed /v1, Kind=Service/istiod-revision-tag-default.istio-system.
+  Removed /v1, Kind=ConfigMap/istio.istio-system.
+  Removed /v1, Kind=ConfigMap/istio-sidecar-injector.istio-system.
+  Removed /v1, Kind=ConfigMap/values.istio-system.
+  Removed /v1, Kind=Pod/istio-egressgateway-7997799dd7-v7vvs.istio-system.
+  Removed /v1, Kind=Pod/istio-ingressgateway-6f86cd75c-kx7bl.istio-system.
+object: /v1, Kind=Pod/istiod-cc7cf69df-xz696.istio-system is not being deleted because it no longer exists
+  Removed /v1, Kind=ServiceAccount/istio-egressgateway-service-account.istio-system.
+  Removed /v1, Kind=ServiceAccount/istio-ingressgateway-service-account.istio-system.
+  Removed /v1, Kind=ServiceAccount/istio-reader-service-account.istio-system.
+  Removed /v1, Kind=ServiceAccount/istiod.istio-system.
+  Removed rbac.authorization.k8s.io/v1, Kind=RoleBinding/istio-egressgateway-sds.istio-system.
+  Removed rbac.authorization.k8s.io/v1, Kind=RoleBinding/istio-ingressgateway-sds.istio-system.
+  Removed rbac.authorization.k8s.io/v1, Kind=RoleBinding/istiod.istio-system.
+  Removed rbac.authorization.k8s.io/v1, Kind=Role/istio-egressgateway-sds.istio-system.
+  Removed rbac.authorization.k8s.io/v1, Kind=Role/istio-ingressgateway-sds.istio-system.
+  Removed rbac.authorization.k8s.io/v1, Kind=Role/istiod.istio-system.
+  Removed admissionregistration.k8s.io/v1, Kind=MutatingWebhookConfiguration/istio-revision-tag-default..
+  Removed admissionregistration.k8s.io/v1, Kind=MutatingWebhookConfiguration/istio-sidecar-injector..
+  Removed admissionregistration.k8s.io/v1, Kind=ValidatingWebhookConfiguration/istio-validator-istio-system..
+  Removed admissionregistration.k8s.io/v1, Kind=ValidatingWebhookConfiguration/istiod-default-validator..
+  Removed rbac.authorization.k8s.io/v1, Kind=ClusterRole/istio-reader-clusterrole-istio-system..
+  Removed rbac.authorization.k8s.io/v1, Kind=ClusterRole/istiod-clusterrole-istio-system..
+  Removed rbac.authorization.k8s.io/v1, Kind=ClusterRole/istiod-gateway-controller-istio-system..
+  Removed rbac.authorization.k8s.io/v1, Kind=ClusterRoleBinding/istio-reader-clusterrole-istio-system..
+  Removed rbac.authorization.k8s.io/v1, Kind=ClusterRoleBinding/istiod-clusterrole-istio-system..
+  Removed rbac.authorization.k8s.io/v1, Kind=ClusterRoleBinding/istiod-gateway-controller-istio-system..
+  Removed apiextensions.k8s.io/v1, Kind=CustomResourceDefinition/authorizationpolicies.security.istio.io..
+  Removed apiextensions.k8s.io/v1, Kind=CustomResourceDefinition/destinationrules.networking.istio.io..
+  Removed apiextensions.k8s.io/v1, Kind=CustomResourceDefinition/envoyfilters.networking.istio.io..
+  Removed apiextensions.k8s.io/v1, Kind=CustomResourceDefinition/gateways.networking.istio.io..
+  Removed apiextensions.k8s.io/v1, Kind=CustomResourceDefinition/peerauthentications.security.istio.io..
+  Removed apiextensions.k8s.io/v1, Kind=CustomResourceDefinition/proxyconfigs.networking.istio.io..
+  Removed apiextensions.k8s.io/v1, Kind=CustomResourceDefinition/requestauthentications.security.istio.io..
+  Removed apiextensions.k8s.io/v1, Kind=CustomResourceDefinition/serviceentries.networking.istio.io..
+  Removed apiextensions.k8s.io/v1, Kind=CustomResourceDefinition/sidecars.networking.istio.io..
+  Removed apiextensions.k8s.io/v1, Kind=CustomResourceDefinition/telemetries.telemetry.istio.io..
+  Removed apiextensions.k8s.io/v1, Kind=CustomResourceDefinition/trafficextensions.extensions.istio.io..
+  Removed apiextensions.k8s.io/v1, Kind=CustomResourceDefinition/virtualservices.networking.istio.io..
+  Removed apiextensions.k8s.io/v1, Kind=CustomResourceDefinition/wasmplugins.extensions.istio.io..
+  Removed apiextensions.k8s.io/v1, Kind=CustomResourceDefinition/workloadentries.networking.istio.io..
+  Removed apiextensions.k8s.io/v1, Kind=CustomResourceDefinition/workloadgroups.networking.istio.io..
+
+✔ Uninstall completenamespace "istio-system" deleted
+namespace "bookinfo" deleted
+{
+    "addon": {
+        "addonName": "amazon-cloudwatch-observability",
+        "clusterName": "ep3-istio",
+        "status": "DELETING",
+        "addonVersion": "v8.0.1-eksbuild.1",
+        "health": {
+            "issues": []
+        },
+        "addonArn": "arn:aws:eks:us-east-1:168930222387:addon/ep3-istio/amazon-cloudwatch-observability/3ed11c66-9144-9b3d-596b-db2152c8cef5",
+        "createdAt": "2026-12-02T19:08:17.917000-03:00",
+        "modifiedAt": "2026-12-02T19:22:09.993000-03:00",
+        "tags": {},
+        "namespaceConfig": {
+            "namespace": "amazon-cloudwatch"
+        }
+    }
+}
+2026-12-02 19:23:20 [ℹ]  deleting EKS cluster "ep3-istio"
+2026-12-02 19:23:21 [ℹ]  will drain 0 unmanaged nodegroup(s) in cluster "ep3-istio"
+2026-12-02 19:23:22 [ℹ]  deleted 0 Fargate profile(s)
+2026-12-02 19:23:23 [✔]  kubeconfig has been updated
+2026-12-02 19:23:23 [ℹ]  cleaning up AWS load balancers created by Kubernetes objects of Kind Service, Ingress, or Gateway
+2026-12-02 19:23:26 [ℹ]  
+2 sequential tasks: { delete nodegroup "ng-istio", delete cluster control plane "ep3-istio" 
+}
+2026-12-02 19:23:27 [ℹ]  will delete stack "eksctl-ep3-istio-nodegroup-ng-istio"
+2026-12-02 19:23:27 [ℹ]  waiting for stack "eksctl-ep3-istio-nodegroup-ng-istio" to get deleted
+2026-12-02 19:23:27 [ℹ]  waiting for CloudFormation stack "eksctl-ep3-istio-nodegroup-ng-istio"
+2026-12-02 19:23:58 [ℹ]  waiting for CloudFormation stack "eksctl-ep3-istio-nodegroup-ng-istio"
+2026-12-02 19:24:53 [ℹ]  waiting for CloudFormation stack "eksctl-ep3-istio-nodegroup-ng-istio"
+2026-12-02 19:25:45 [ℹ]  waiting for CloudFormation stack "eksctl-ep3-istio-nodegroup-ng-istio"

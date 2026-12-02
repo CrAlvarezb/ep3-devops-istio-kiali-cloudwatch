@@ -1,0 +1,64 @@
+$ kubectl get pods -n istio-system -l 'app in (kiali,prometheus)'
+NAME                     READY   STATUS    RESTARTS   AGE
+kiali-56f597cd6b-gntc8   1/1     Running   0          4m14s
+
+$ kubectl get svc -n istio-system kiali-lb kiali prometheus istio-ingressgateway
+NAME                   TYPE           CLUSTER-IP       EXTERNAL-IP                                                               PORT(S)                                                                      AGE
+kiali-lb               LoadBalancer   10.100.73.58     aae9339c0adb8446aac75b150bfe0abb-1016533150.us-east-1.elb.amazonaws.com   80:32548/TCP                                                                 4m15s
+kiali                  ClusterIP      10.100.191.130   <none>                                                                    20001/TCP,9090/TCP                                                           4m17s
+prometheus             ClusterIP      10.100.64.195    <none>                                                                    9090/TCP                                                                     4m20s
+istio-ingressgateway   LoadBalancer   10.100.234.69    ae788e946b95f4feeb898035c555ea33-588738131.us-east-1.elb.amazonaws.com    15021:31443/TCP,80:30327/TCP,443:31384/TCP,31400:30111/TCP,15443:31862/TCP   6m9s
+
+$ K=$(kubectl get svc kiali-lb -n istio-system -o jsonpath='{.status.loadBalancer.ingress[0].hostname}'); echo "URL Kiali: http://$K/kiali"; curl -s http://$K/kiali/api/status | python -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps({"status":d.get("status"),"externalServices":[(s.get("name"),s.get("version")) for s in d.get("externalServices",[])]},indent=1))'
+URL Kiali: http://aae9339c0adb8446aac75b150bfe0abb-1016533150.us-east-1.elb.amazonaws.com/kiali
+{
+ "status": {
+  "Disabled features": "",
+  "Kiali commit hash": "404bb6f9b477c65a8815c7e09c188e55d3a18885",
+  "Kiali container version": "v2.34.1",
+  "Kiali state": "running",
+  "Kiali version": "v2.34.1"
+ },
+ "externalServices": [
+  [
+   "Kubernetes-Kubernetes",
+   "v1.35.9-eks-91f89a9"
+  ],
+  [
+   "Prometheus",
+   "3.10.0"
+  ],
+  [
+   "Grafana",
+   null
+  ]
+ ]
+}
+
+$ aws elb describe-load-balancers --query 'LoadBalancerDescriptions[].{ELB:LoadBalancerName,DNS:DNSName,Instancias:length(Instances)}' --output table
+-------------------------------------------------------------------------------------------------------------------------------
+|                                                    DescribeLoadBalancers                                                    |
++--------------------------------------------------------------------------+------------------------------------+-------------+
+|                                    DNS                                   |                ELB                 | Instancias  |
++--------------------------------------------------------------------------+------------------------------------+-------------+
+|  ae788e946b95f4feeb898035c555ea33-588738131.us-east-1.elb.amazonaws.com  |  ae788e946b95f4feeb898035c555ea33  |  2          |
+|  aae9339c0adb8446aac75b150bfe0abb-1016533150.us-east-1.elb.amazonaws.com |  aae9339c0adb8446aac75b150bfe0abb  |  2          |
++--------------------------------------------------------------------------+------------------------------------+-------------+
+
+$ kubectl logs -n trafico deploy/traffic-generator -c curl --tail=15
+200 0.036987s
+200 0.029649s
+200 0.037077s
+200 0.036014s
+200 0.034485s
+200 0.031411s
+200 0.035310s
+200 0.030109s
+200 1.538457s
+200 0.048315s
+200 0.031290s
+200 0.037073s
+200 1.520593s
+200 0.029360s
+200 0.038259s
+
