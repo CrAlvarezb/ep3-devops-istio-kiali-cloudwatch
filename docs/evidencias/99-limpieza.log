@@ -87,3 +87,31 @@ namespace "bookinfo" deleted
 2026-12-02 19:24:53 [ℹ]  waiting for CloudFormation stack "eksctl-ep3-istio-nodegroup-ng-istio"
 2026-12-02 19:25:45 [ℹ]  waiting for CloudFormation stack "eksctl-ep3-istio-nodegroup-ng-istio"
 2026-12-02 19:27:08 [ℹ]  waiting for CloudFormation stack "eksctl-ep3-istio-nodegroup-ng-istio"
+2026-12-02 19:28:55 [ℹ]  waiting for CloudFormation stack "eksctl-ep3-istio-nodegroup-ng-istio"
+2026-12-02 19:29:52 [ℹ]  waiting for CloudFormation stack "eksctl-ep3-istio-nodegroup-ng-istio"
+2026-12-02 19:31:08 [ℹ]  waiting for CloudFormation stack "eksctl-ep3-istio-nodegroup-ng-istio"
+2026-12-02 19:31:39 [ℹ]  waiting for CloudFormation stack "eksctl-ep3-istio-nodegroup-ng-istio"
+2026-12-02 19:32:18 [ℹ]  waiting for CloudFormation stack "eksctl-ep3-istio-nodegroup-ng-istio"
+2026-12-02 19:32:18 [ℹ]  will delete stack "eksctl-ep3-istio-cluster"
+2026-12-02 19:32:18 [ℹ]  waiting for stack "eksctl-ep3-istio-cluster" to get deleted
+2026-12-02 19:32:18 [ℹ]  waiting for CloudFormation stack "eksctl-ep3-istio-cluster"
+2026-12-02 19:32:49 [ℹ]  waiting for CloudFormation stack "eksctl-ep3-istio-cluster"
+2026-12-02 19:33:48 [ℹ]  waiting for CloudFormation stack "eksctl-ep3-istio-cluster"
+2026-12-02 19:35:48 [ℹ]  waiting for CloudFormation stack "eksctl-ep3-istio-cluster"
+2026-12-02 19:35:48 [✔]  all cluster resources were deleted
+Eliminando log group /aws/containerinsights/ep3-istio/application
+Eliminando log group /aws/containerinsights/ep3-istio/dataplane
+Eliminando log group /aws/containerinsights/ep3-istio/host
+Eliminando log group /aws/containerinsights/ep3-istio/performance
+Eliminando log group /aws/eks/ep3-istio/cluster
+== Clústeres EKS ==
+== Instancias EC2 activas ==
+i-04145e32d55067842	i-09fc6377eeb1a8190
+== Load Balancers (ELB/ALB/NLB) ==
+== NAT Gateways ==
+== Elastic IPs ==
+== Volúmenes EBS ==
+vol-0ae11e72862bdf416	vol-02021a8dd6f2e716f
+== Stacks CloudFormation eksctl ==
+== Log groups del clúster ==
+(Si todas las secciones están vacías, la limpieza está completa)

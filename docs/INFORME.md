@@ -338,6 +338,34 @@ Script: [`scripts/99-limpieza.sh`](../scripts/99-limpieza.sh). El **orden import
 
 ### 8.3 Evidencia de la limpieza
 
+Ejecución de `scripts/99-limpieza.sh` el 02-12-2026 (log completo en [`docs/evidencias/99-limpieza.log`](evidencias/99-limpieza.log)):
+
+| Hora | Paso | Resultado |
+|---|---|---|
+| 19:22 | `kubectl delete` del generador de tráfico y del Service `kiali-lb` | ELB de Kiali eliminado |
+| 19:22 | `istioctl uninstall --purge -y` + borrado de namespaces `istio-system` y `bookinfo` | *Uninstall complete*: ELB del ingress gateway eliminado |
+| 19:22 | `aws eks delete-addon amazon-cloudwatch-observability` | Add-on eliminado |
+| 19:23 → 19:32 | `eksctl delete cluster` → stack `eksctl-ep3-istio-nodegroup-ng-istio` | 2 instancias t3.large en `terminated` |
+| 19:32 → 19:35 | Stack `eksctl-ep3-istio-cluster` (plano de control, VPC, subredes, NAT) | *all cluster resources were deleted* |
+| 19:36 | `aws logs delete-log-group` × 5 | Log groups `/aws/containerinsights/ep3-istio/*` y `/aws/eks/ep3-istio/cluster` eliminados |
+
+**Verificación final** ([`scripts/98-verificar-limpieza.sh`](../scripts/98-verificar-limpieza.sh)): no queda ningún clúster EKS,
+instancia EC2, volumen EBS, Load Balancer, NAT Gateway, Elastic IP, VPC, stack de CloudFormation ni log group del proyecto.
+
+![Verificación de limpieza](capturas/08a-verificacion-limpieza.png)
+
+Los dos stacks de eksctl quedan en `DELETE_COMPLETE`, las instancias del nodegroup en `terminated`, EKS responde
+*No cluster found for name: ep3-istio* y se eliminó el contexto del kubeconfig local:
+
+![Stacks eliminados](capturas/08b-stacks-eliminados.png)
+
+> **Nota de transparencia:** la verificación lista, como información, dos instancias `t3.micro` (`otraversion` y `devops_ejemplo`)
+> que **no pertenecen a este proyecto**: son de actividades anteriores en la misma cuenta del Learner Lab y se reinician
+> automáticamente al iniciar cada sesión del Lab. No se eliminaron porque no forman parte del alcance de este encargo.
+
+**Costo de la práctica:** el clúster estuvo activo ≈ 46 min (18:49 → 19:35) y los Load Balancers ≈ 15 min,
+por un costo estimado menor a **USD 0,50** del presupuesto del Learner Lab.
+
 ---
 
 ## 9. Problemas encontrados y soluciones

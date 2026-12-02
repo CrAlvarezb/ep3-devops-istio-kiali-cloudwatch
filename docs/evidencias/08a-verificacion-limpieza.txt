@@ -1,0 +1,24 @@
+$ bash scripts/98-verificar-limpieza.sh
+== Clústeres EKS ==
+   (ninguno) ✔
+== Instancias EC2 del clúster (no terminadas) ==
+   (ninguno) ✔
+== Volúmenes EBS del clúster ==
+   (ninguno) ✔
+== Load Balancers (ELB clásico / ALB / NLB) ==
+   (ninguno) ✔
+== NAT Gateways activos ==
+   (ninguno) ✔
+== Elastic IPs ==
+   (ninguno) ✔
+== VPC de eksctl ==
+   (ninguno) ✔
+== Stacks CloudFormation de eksctl activos ==
+   (ninguno) ✔
+== Log groups de CloudWatch del clúster ==
+   (ninguno) ✔
+
+== Otros recursos de la cuenta NO creados por este proyecto (informativo) ==
+   i-04145e32d55067842	t3.micro	running	otraversion
+   i-09fc6377eeb1a8190	t3.micro	running	devops_ejemplo
+

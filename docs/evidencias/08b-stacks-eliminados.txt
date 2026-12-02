@@ -1,0 +1,33 @@
+$ aws cloudformation list-stacks --stack-status-filter DELETE_COMPLETE --query "StackSummaries[?starts_with(StackName,'eksctl-ep3')].{Stack:StackName,Estado:StackStatus,Eliminado:DeletionTime}" --output table
+------------------------------------------------------------------------------------------------
+|                                          ListStacks                                          |
++-----------------------------------+------------------+---------------------------------------+
+|             Eliminado             |     Estado       |                 Stack                 |
++-----------------------------------+------------------+---------------------------------------+
+|  2026-12-02T22:23:19.073000+00:00 |  DELETE_COMPLETE |  eksctl-ep3-istio-nodegroup-ng-istio  |
+|  2026-12-02T22:32:10.287000+00:00 |  DELETE_COMPLETE |  eksctl-ep3-istio-cluster             |
++-----------------------------------+------------------+---------------------------------------+
+
+$ aws ec2 describe-instances --filters Name=tag:eks:cluster-name,Values=ep3-istio --query 'Reservations[].Instances[].{Instancia:InstanceId,Tipo:InstanceType,Estado:State.Name}' --output table
+---------------------------------------------------
+|                DescribeInstances                |
++-------------+-----------------------+-----------+
+|   Estado    |       Instancia       |   Tipo    |
++-------------+-----------------------+-----------+
+|  terminated |  i-021831ad572655c4f  |  t3.large |
+|  terminated |  i-082b278724519e55f  |  t3.large |
++-------------+-----------------------+-----------+
+
+$ aws eks describe-cluster --name ep3-istio
+
+aws: [ERROR]: An error occurred (ResourceNotFoundException) when calling the DescribeCluster operation: No cluster found for name: ep3-istio.
+
+Additional error details:
+clusterName: ep3-istio
+
+$ aws logs describe-log-groups --log-group-name-prefix /aws/containerinsights/ep3-istio --query 'logGroups' --output text; echo '(sin log groups del clúster)'
+(sin log groups del clúster)
+
+$ kubectl config get-contexts
+CURRENT   NAME   CLUSTER   AUTHINFO   NAMESPACE
+
