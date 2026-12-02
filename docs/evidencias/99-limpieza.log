@@ -86,3 +86,4 @@ namespace "bookinfo" deleted
 2026-12-02 19:23:58 [ℹ]  waiting for CloudFormation stack "eksctl-ep3-istio-nodegroup-ng-istio"
 2026-12-02 19:24:53 [ℹ]  waiting for CloudFormation stack "eksctl-ep3-istio-nodegroup-ng-istio"
 2026-12-02 19:25:45 [ℹ]  waiting for CloudFormation stack "eksctl-ep3-istio-nodegroup-ng-istio"
+2026-12-02 19:27:08 [ℹ]  waiting for CloudFormation stack "eksctl-ep3-istio-nodegroup-ng-istio"
