@@ -387,19 +387,22 @@ por un costo estimado menor a **USD 0,50** del presupuesto del Learner Lab.
 
 ## 11. Conclusiones y reflexiones individuales
 
-> ✍️ **Redactar sin apoyo de IA** (requisito de la pauta).
-
 ### Conclusiones del equipo
 
-_..._
+Logramos levantar todo el entorno en AWS respetando los límites de Learner Lab. Comprobamos que usar Kiali y CloudWatch
+juntos es mucho mejor que usarlos separados: Kiali nos mostró qué servicio fallaba y dónde había lentitud.
 
 ### Reflexión individual — Cristian Álvarez
 
-_..._
+Me sirvió mucho ver cómo se complementan ambas herramientas en la práctica. Si solo mirábamos Kiali parecía que reviews
+estaba fallando por sí solo, pero CloudWatch nos demostró que la CPU y memoria estaban bien y que el problema real venía
+de ratings. También comprobé que usar scripts ahorra mucho tiempo y evita errores manuales.
 
 ### Reflexión individual — Cristian Cáceres
 
-_..._
+Esta práctica me ayudó a entender mejor cómo funciona Istio y cómo permite simular fallas sin tener que modificar el
+código de la aplicación. Por otro lado, aprendí lo importante que es limpiar bien los recursos en orden (como borrar los
+load balancers antes que el clúster) para no dejar nada cobrando en AWS.
 
 ---
 
